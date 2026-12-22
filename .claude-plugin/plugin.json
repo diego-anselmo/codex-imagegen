@@ -1,6 +1,6 @@
 {
   "name": "codex-imagegen",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Generate still images (character references, storyboard frames, illustrations, product shots) with your own ChatGPT account through the OpenAI Codex CLI. No browser, no API key.",
   "author": {
     "name": "Adamdesgns"

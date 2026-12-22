@@ -57,7 +57,7 @@ test('decodePromptBytes: UTF-8 (with or without BOM) and UTF-16 with a BOM; NULs
 // --- the Codex command line --------------------------------------------------------------
 
 test('buildCodexArgs: command-running tools are switched off with -c features.NAME=false, before the --image arguments', () => {
-  for (const name of ['shell_tool', 'computer_use', 'browser_use']) assert.ok(DISABLED_FEATURES.includes(name), name);
+  for (const name of ['shell_tool', 'unified_exec', 'computer_use', 'browser_use', 'browser_use_external', 'browser_use_full_cdp_access', 'in_app_browser', 'remote_plugin', 'multi_agent_v2']) assert.ok(DISABLED_FEATURES.includes(name), name);
   const args = buildCodexArgs({ scratch: '/s', lastMessageFile: '/s/l.txt', images: ['/s/ref-1.png'] });
   for (const name of DISABLED_FEATURES) {
     const i = args.indexOf(`features.${name}=false`);

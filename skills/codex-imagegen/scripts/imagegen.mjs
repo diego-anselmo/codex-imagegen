@@ -440,15 +440,30 @@ export function buildTask(prompt, refCount = 0) {
  * Codex features switched off for an image run. `-s read-only` only limits what a
  * command can WRITE; with the shell tool on, a command could still read any file on
  * the disk. An image run needs none of these, so they are turned off:
- *   shell_tool    the command tool (it also gates exec_command / write_stdin)
- *   computer_use, browser_use   drive the desktop and a browser
- *   apps, plugins   connectors and bundles that run outside the command sandbox
- *   multi_agent   spawning helper agents
+ *   shell_tool, unified_exec   the command tools (exec_command / write_stdin)
+ *   computer_use, browser_use, browser_use_external, browser_use_full_cdp_access,
+ *   in_app_browser   drive the desktop and a browser
+ *   apps, plugins, remote_plugin   connectors and bundles that run outside the command sandbox
+ *   multi_agent, multi_agent_v2   spawning helper agents
+ * Names checked against `codex features list` in codex-cli 0.177.4.
  * The `-c features.NAME=false` form is used, not `--disable NAME`, because Codex
  * rejects `--disable` with an unknown name (an older or newer Codex would then fail
  * outright) while `-c` quietly ignores a name it does not know.
  */
-export const DISABLED_FEATURES = Object.freeze(['shell_tool', 'computer_use', 'browser_use', 'apps', 'plugins', 'multi_agent']);
+export const DISABLED_FEATURES = Object.freeze([
+  'shell_tool',
+  'unified_exec',
+  'computer_use',
+  'browser_use',
+  'browser_use_external',
+  'browser_use_full_cdp_access',
+  'in_app_browser',
+  'apps',
+  'plugins',
+  'remote_plugin',
+  'multi_agent',
+  'multi_agent_v2',
+]);
 
 /**
  * How a reference image is named on the Codex command line. Codex's --image splits
